@@ -1,0 +1,57 @@
+# 🔐 Security Pipeline - Sensitive & Generated Data
+
+# Results from scanners (raw outputs)
+
+results/
+
+# Processed reports
+
+reports/
+
+# Cloned or analyzed repositories
+
+repo/
+
+# Optional: alternative naming if used
+
+repos/
+target/
+analysis/
+
+# Python cache / artifacts
+
+**pycache**/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+
+venv/
+.env/
+.envrc
+
+# OS / editor files
+
+.DS_Store
+Thumbs.db
+
+# Logs
+
+*.log
+
+# Temporary files
+
+tmp/
+temp/
+
+# (Optional) local configs / secrets
+
+.env.local
+.env.*.local
+
+# (Optional) API keys or sensitive configs
+
+config.json
+secrets.json
+

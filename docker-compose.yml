@@ -1,0 +1,48 @@
+services:
+  semgrep:
+    image: returntocorp/semgrep:latest
+    volumes:
+      - ./repo:/src
+      - ./results:/results
+    command: >
+      semgrep scan --config auto /src --json --output /results/semgrep.json
+
+  bandit:
+    image: python:3.11-slim
+    volumes:
+      - ./repo:/src
+      - ./results:/results
+    working_dir: /src
+    command: >
+      sh -c "pip install bandit && bandit -r . -f json -o /results/bandit.json"
+
+  gitleaks:
+    image: zricethezav/gitleaks:v8.18.2
+    volumes:
+      - ./repo:/repo
+      - ./results:/results
+    command: detect --source=/repo --report-format=json --report-path=/results/gitleaks.json
+
+  syft:
+    image: anchore/syft:latest
+    volumes:
+      - ${PWD}/repo:/repo
+      - ${PWD}/results:/results
+    command: dir:/repo -o cyclonedx-json@1.5=/results/sbom.json
+
+  trivy:
+    image: aquasec/trivy:0.50.1
+    volumes:
+      - ./repo:/repo
+      - ./results:/results
+    depends_on:
+      - syft
+    command: fs /repo --format json -o /results/trivy.json
+
+  trivy-iac:
+    image: aquasec/trivy:0.50.1
+    volumes:
+      - ./repo:/repo
+      - ./results:/results
+    command: config /repo -f json -o /results/trivy-iac.json
+ 
